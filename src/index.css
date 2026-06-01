@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --color-brand-bg: #F0F7FF;
+  --color-brand-indigo: #1e1b4b;
+  --color-brand-yellow: #facc15;
+}
+
+@layer base {
+  body { @apply antialiased bg-brand-bg; }
+}
+
+@keyframes slash-in {
+  0%   { opacity: 0; transform: scaleX(0) rotate(-12deg) translateY(-50%); }
+  40%  { opacity: 1; transform: scaleX(1) rotate(-12deg) translateY(-50%); }
+  70%  { opacity: 1; transform: scaleX(1) rotate(-12deg) translateY(-50%); }
+  100% { opacity: 0; transform: scaleX(1.1) rotate(-12deg) translateY(-50%); }
+}
+
+@keyframes pokeball-fly {
+  0%   { transform: translate(-80px, 60px) rotate(0deg) scale(1); opacity: 1; }
+  60%  { transform: translate(60px, -30px) rotate(900deg) scale(0.8); opacity: 1; }
+  80%  { transform: translate(60px, -30px) rotate(900deg) scale(0.4); opacity: 0.7; }
+  100% { transform: translate(60px, -30px) rotate(900deg) scale(0); opacity: 0; }
+}
+
+@keyframes pika-flash {
+  0%, 100% { background-color: #fef08a; }
+  50%       { background-color: #fde047; }
+}
+
+@keyframes score-in {
+  0%   { transform: scale(0.5) translateY(-40px); opacity: 0; }
+  60%  { transform: scale(1.1) translateY(0); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes celebrate-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+@layer components {
+  .vibrant-card {
+    @apply bg-white rounded-[2rem] border-4 border-indigo-100 shadow-xl;
+  }
+  .vibrant-label {
+    @apply bg-pink-100 text-pink-600 text-xs font-black uppercase tracking-widest px-3 py-1 rounded-md;
+  }
+}
