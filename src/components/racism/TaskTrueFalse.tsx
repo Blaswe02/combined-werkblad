@@ -1,29 +1,35 @@
 import { useState } from 'react';
 import { TRUE_FALSE } from '../../data/racism';
-import { ArrowRight, AlertCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, XCircle, AlertTriangle, BookOpen } from 'lucide-react';
 import { PageResult } from '../../types';
 
+const MIN_CORRECT = 6;
 interface Props { onNext: (result: PageResult) => void; }
 
 export default function TaskTrueFalse({ onNext }: Props) {
   const [answers, setAnswers] = useState<Record<number, boolean | null>>({});
-  const [showWarning, setShowWarning] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const [score, setScore] = useState(0);
 
   const toggleTF = (id: number, val: boolean) => {
+    if (checked && score >= MIN_CORRECT) return;
     setAnswers(prev => ({ ...prev, [id]: prev[id] === val ? null : val }));
-    setShowWarning(false);
+    if (checked) setChecked(false);
   };
 
   const answeredCount = TRUE_FALSE.filter(item => answers[item.id] !== undefined && answers[item.id] !== null).length;
-  const allDone = answeredCount === TRUE_FALSE.length;
+  const allFilled = answeredCount === TRUE_FALSE.length;
 
-  const handleNext = () => {
-    if (!allDone) { setShowWarning(true); return; }
-    onNext({ label: 'True or False', answered: answeredCount, total: TRUE_FALSE.length });
+  const handleCheck = () => {
+    const correct = TRUE_FALSE.filter(item => answers[item.id] === item.isTrue).length;
+    setScore(correct);
+    setChecked(true);
   };
 
+  const passed = checked && score >= MIN_CORRECT;
+
   return (
-    <div className="max-w-3xl mx-auto space-y-12 animate-in slide-in-from-bottom duration-500 pb-12">
+    <div className="max-w-3xl mx-auto space-y-8 animate-in slide-in-from-bottom duration-500 pb-12">
       <section className="bg-indigo-950 rounded-[2rem] p-10 text-white shadow-2xl border-t-8 border-yellow-400">
         <div className="flex items-center gap-4 mb-10">
           <div className="w-14 h-14 bg-yellow-400 rounded-2xl flex items-center justify-center text-indigo-900 font-black text-2xl shadow-lg rotate-3">2</div>
@@ -36,31 +42,115 @@ export default function TaskTrueFalse({ onNext }: Props) {
             <span className="text-3xl font-black text-white">{answeredCount}<span className="text-indigo-400">/{TRUE_FALSE.length}</span></span>
           </div>
         </div>
+
         <div className="grid gap-6">
-          {TRUE_FALSE.map((item) => (
-            <div key={item.id} className="space-y-4 bg-white/5 p-6 rounded-[2rem] border border-white/10 hover:bg-white/10 transition-all">
-              <p className="text-lg font-bold text-indigo-50 flex gap-4">
-                <span className="text-yellow-400 shrink-0 font-black">{item.id}.</span>{item.text}
-              </p>
-              <div className="flex gap-3">
-                <button onClick={() => toggleTF(item.id, true)} className={`flex-1 py-4 rounded-2xl font-black text-sm transition-all ${answers[item.id] === true ? "bg-emerald-500 text-white shadow-[0_4px_0_#065f46]" : "bg-white/5 text-white hover:bg-white/20 border border-white/10"}`}>TRUE</button>
-                <button onClick={() => toggleTF(item.id, false)} className={`flex-1 py-4 rounded-2xl font-black text-sm transition-all ${answers[item.id] === false ? "bg-rose-500 text-white shadow-[0_4px_0_#9f1239]" : "bg-white/5 text-white hover:bg-white/20 border border-white/10"}`}>FALSE</button>
+          {TRUE_FALSE.map((item) => {
+            const answer = answers[item.id];
+            const isCorrect = answer === item.isTrue;
+            const showResult = passed;
+
+            return (
+              <div
+                key={item.id}
+                className={`space-y-4 p-6 rounded-[2rem] border transition-all ${
+                  showResult
+                    ? isCorrect
+                      ? 'bg-emerald-900/40 border-emerald-500/40'
+                      : 'bg-rose-900/40 border-rose-500/40'
+                    : 'bg-white/5 border-white/10 hover:bg-white/10'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  {showResult && (
+                    <span className="shrink-0 mt-0.5">
+                      {isCorrect
+                        ? <CheckCircle2 size={20} className="text-emerald-400" />
+                        : <XCircle size={20} className="text-rose-400" />}
+                    </span>
+                  )}
+                  <p className="text-lg font-bold text-indigo-50 flex gap-4 flex-1">
+                    <span className="text-yellow-400 shrink-0 font-black">{item.id}.</span>
+                    {item.text}
+                  </p>
+                </div>
+
+                <div className="flex gap-3">
+                  <button
+                    onClick={() => toggleTF(item.id, true)}
+                    className={`flex-1 py-4 rounded-2xl font-black text-sm transition-all ${
+                      answer === true
+                        ? 'bg-emerald-500 text-white shadow-[0_4px_0_#065f46]'
+                        : 'bg-white/5 text-white hover:bg-white/20 border border-white/10'
+                    }`}
+                  >TRUE</button>
+                  <button
+                    onClick={() => toggleTF(item.id, false)}
+                    className={`flex-1 py-4 rounded-2xl font-black text-sm transition-all ${
+                      answer === false
+                        ? 'bg-rose-500 text-white shadow-[0_4px_0_#9f1239]'
+                        : 'bg-white/5 text-white hover:bg-white/20 border border-white/10'
+                    }`}
+                  >FALSE</button>
+                </div>
+
+                {showResult && !isCorrect && (
+                  <div className="bg-white/10 rounded-2xl p-4 space-y-2 border border-white/10">
+                    <p className="text-rose-200 font-bold text-sm">{item.explanation}</p>
+                    <div className="flex items-center gap-2 text-yellow-300 text-xs font-black uppercase tracking-widest">
+                      <BookOpen size={14} />
+                      <span>{item.hint}</span>
+                    </div>
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
-      {showWarning && (
-        <div className="flex items-center gap-3 bg-amber-50 border-4 border-amber-300 rounded-2xl p-5 text-amber-800 font-black">
-          <AlertCircle size={22} className="shrink-0" />
-          Answer all {TRUE_FALSE.length} statements before continuing. ({TRUE_FALSE.length - answeredCount} remaining)
+      {checked && !passed && (
+        <div className="flex items-start gap-4 bg-amber-50 border-4 border-amber-300 rounded-2xl p-6">
+          <AlertTriangle size={24} className="text-amber-600 shrink-0 mt-0.5" />
+          <div>
+            <p className="font-black text-amber-900 text-lg">You got {score} out of {TRUE_FALSE.length}.</p>
+            <p className="text-amber-800 font-bold mt-1">You need at least {MIN_CORRECT} correct. Read the text again and try once more.</p>
+          </div>
         </div>
       )}
 
-      <button onClick={handleNext} className={`w-full py-5 rounded-2xl font-black text-xl flex items-center justify-center gap-3 transition-all ${allDone ? "bg-indigo-950 text-white shadow-[0_4px_0_#facc15] hover:translate-y-1 hover:shadow-none" : "bg-slate-200 text-slate-400 cursor-not-allowed"}`}>
-        Next: Quiz <ArrowRight size={22} />
-      </button>
+      {passed && (
+        <div className="flex items-start gap-4 bg-emerald-50 border-4 border-emerald-300 rounded-2xl p-6">
+          <CheckCircle2 size={24} className="text-emerald-600 shrink-0 mt-0.5" />
+          <div>
+            <p className="font-black text-emerald-900 text-lg">Well done! You got {score} out of {TRUE_FALSE.length} correct.</p>
+            {score < TRUE_FALSE.length && <p className="text-emerald-700 font-bold mt-1">Check the highlighted statements above to see where you went wrong.</p>}
+          </div>
+        </div>
+      )}
+
+      {!passed && (
+        <button
+          onClick={handleCheck}
+          disabled={!allFilled}
+          className={`w-full py-5 rounded-2xl font-black text-xl transition-all ${
+            allFilled
+              ? 'bg-yellow-400 text-indigo-950 shadow-[0_4px_0_#ca8a04] hover:translate-y-1 hover:shadow-none'
+              : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+          }`}
+        >
+          {allFilled ? 'Check my answers' : `Answer all ${TRUE_FALSE.length} statements first (${TRUE_FALSE.length - answeredCount} remaining)`}
+        </button>
+      )}
+
+      {passed && (
+        <button
+          onClick={() => onNext({ label: 'True or False', score, total: TRUE_FALSE.length })}
+          className="w-full py-5 bg-indigo-950 text-white rounded-2xl font-black text-xl flex items-center justify-center gap-3 shadow-[0_4px_0_#facc15] hover:translate-y-1 hover:shadow-none transition-all"
+        >
+          Next: Quiz
+          <ArrowRight size={22} />
+        </button>
+      )}
     </div>
   );
 }

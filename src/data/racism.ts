@@ -18,14 +18,14 @@ export const ARTICLE = {
 };
 
 export const TRUE_FALSE = [
-  { id: 1, text: "FIFA is the organization that controls world football.", isTrue: true },
-  { id: 2, text: "FIFA wants referees to give a yellow card to players who cover their mouths.", isTrue: false },
-  { id: 3, text: "Vinicius Junior plays for Real Madrid.", isTrue: true },
-  { id: 4, text: "The Champions League match was suspended for twenty minutes.", isTrue: false },
-  { id: 5, text: "Vinicius has faced racial abuse 20 times since joining Madrid.", isTrue: true },
-  { id: 6, text: "A player with a red card for discrimination can be banned for 5 matches.", isTrue: false },
-  { id: 7, text: "Gianni Infantino spoke to reporters at Sky News.", isTrue: true },
-  { id: 8, text: "Real Madrid is against the new red-card rule for racism.", isTrue: false },
+  { id: 1, text: "FIFA is the organization that controls world football.", isTrue: true,  explanation: "Correct! The article opens with: 'FIFA, the organization that controls world football...'", hint: "Paragraph 1, sentence 1." },
+  { id: 2, text: "FIFA wants referees to give a yellow card to players who cover their mouths.", isTrue: false, explanation: "False. FIFA wants referees to give a RED card, not a yellow card.", hint: "Paragraph 1: 'wants referees to give a red card to players who cover their mouths'." },
+  { id: 3, text: "Vinicius Junior plays for Real Madrid.", isTrue: true,  explanation: "Correct! The article says he was playing for Real Madrid against Benfica.", hint: "Paragraph 2: 'playing for Real Madrid against Benfica'." },
+  { id: 4, text: "The Champions League match was suspended for twenty minutes.", isTrue: false, explanation: "False. The match was suspended for ten minutes, not twenty.", hint: "Paragraph 2: 'The match was suspended for ten minutes'." },
+  { id: 5, text: "Vinicius has faced racial abuse 20 times since joining Madrid.", isTrue: true,  explanation: "Correct! The article states 'Vinicius has faced 20 cases of racial abuse since joining Madrid in 2018.'", hint: "Paragraph 2, last sentence." },
+  { id: 6, text: "A player with a red card for discrimination can be banned for 5 matches.", isTrue: false, explanation: "False. The ban is for 10 matches, not 5.", hint: "Paragraph 3: 'can face a 10-match ban'." },
+  { id: 7, text: "Gianni Infantino spoke to reporters at Sky News.", isTrue: true,  explanation: "Correct! The article says 'Mr Infantino spoke to reporters at Sky News.'", hint: "Paragraph 4, sentence 1." },
+  { id: 8, text: "Real Madrid is against the new red-card rule for racism.", isTrue: false, explanation: "False. Real Madrid is HAPPY about the new rule, not against it.", hint: "Paragraph 5: 'Real Madrid is happy that FIFA is thinking about a new red-card rule'." },
 ];
 
 export const QUIZ_QUESTIONS = [
